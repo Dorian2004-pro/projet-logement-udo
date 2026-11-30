@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+data/*.csv
+!data/annonces_brutes.csv
+models/*.pkl
+models/*.joblib
+.DS_Store
