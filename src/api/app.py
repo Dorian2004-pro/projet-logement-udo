@@ -43,8 +43,8 @@ components.html("""
         border-radius:14px; color:#fff;
         box-shadow:0 4px 14px rgba(13,59,122,.25);
     }
-    .udo-header img { height:64px; width:auto; object-fit:contain;
-                      background:#fff; border-radius:10px; padding:4px; }
+    .udo-header img { height:48px; width:auto; object-fit:contain;
+                      background:#fff; border-radius:8px; padding:3px; }
     .udo-header .titles { flex:1; text-align:center; }
     .udo-header h1 { margin:0; font-size:1.45rem; font-weight:800; letter-spacing:.3px; }
     .udo-header p  { margin:.25rem 0 0; font-size:.85rem; opacity:.92; }
@@ -78,7 +78,7 @@ components.html("""
     @media (max-width: 900px) {
         .udo-header { flex-direction:column; text-align:center; padding:1rem; }
         .udo-header .titles { order:-1; }
-        .udo-header img { height:52px; }
+        .udo-header img { height:36px; }
         .udo-header h1 { font-size:1.2rem; }
     }
     @media (max-width: 640px) {
