@@ -24,7 +24,7 @@ from src.config import WEB_APP_URL
 DATA = ROOT / "data"
 SITE_CSV = DATA / "enquete_site.csv"
 HASH_FILE = DATA / ".site_hash.txt"
-PYTHON = ROOT / ".venv" / "bin" / "python"
+PYTHON = sys.executable  # fonctionne en local (.venv) et sur Streamlit Cloud
 
 
 def _empreinte(texte: str) -> str:
