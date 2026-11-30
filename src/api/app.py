@@ -15,6 +15,7 @@ import sys
 import pandas as pd
 import joblib
 import streamlit as st
+import streamlit.components.v1 as components
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +32,7 @@ st.set_page_config(
 )
 
 # ---------- CSS personnalisé (responsive) ----------
-st.markdown("""
+components.html("""
 <style>
     :root { --bleu:#0d3b7a; --bleu2:#1565c0; --vert:#198754; }
 
@@ -85,7 +86,7 @@ st.markdown("""
         .opt-card { flex-direction:column; align-items:flex-start; }
     }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 # ---------- En-tête avec logos (HTML responsive, logos en base64) ----------
 import base64
