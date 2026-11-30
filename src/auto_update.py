@@ -66,8 +66,14 @@ def sync_et_reentraîner(force: bool = False) -> dict:
         resultat["message"] = "Données déjà à jour"
         return resultat
 
-    SITE_CSV.write_text(csv, encoding="utf-8")
-    HASH_FILE.write_text(empreinte)
+    # Sur Streamlit Cloud le système de fichiers est en lecture seule :
+    # on ne peut pas écrire ni ré-entraîner -> on utilise les données commitées.
+    try:
+        SITE_CSV.write_text(csv, encoding="utf-8")
+        HASH_FILE.write_text(empreinte)
+    except OSError:
+        resultat["message"] = "Nouvelles réponses détectées (sync désactivée en lecture seule)"
+        return resultat
     resultat["nouvelles_reponses"] = True
 
     # Relancer la chaîne complète

@@ -3,8 +3,14 @@ __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
+# CSV de données : commités pour permettre le deploiement Streamlit Cloud
+# (petits fichiers, regeneres par le pipeline)
 data/*.csv
+!data/annonces_all.csv
 !data/annonces_brutes.csv
+!data/annonces_propres.csv
+!data/enquete_site.csv
+!data/modele_collecte.csv
 models/*.pkl
 # Le modèle est commité pour permettre le déploiement Streamlit Cloud
 # (il est régénéré automatiquement par la synchro des données)
