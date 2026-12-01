@@ -12,6 +12,7 @@ enquete_site,,,,chambre_moderne,Ndopassi 3,,20.0,1.0,1.0,False,True,True,False,F
 enquete_site,,,,chambre_moderne,Ndopassi 3,,20.0,2.0,2.0,False,True,True,False,False,False,False,True,25000,mois,3.0,3000.0,,False
 enquete_site,,,,chambre_moderne,,,,,,True,True,True,False,True,False,True,False,30000,mois,6.0,3000.0,,True
 enquete_site,,,,chambre_moderne,PK 17,,,3.0,,False,True,True,False,False,False,False,True,50000,mois,6.0,800.0,,True
+enquete_site,,,,chambre_simple,Bonamoussadi,,,,,True,True,True,True,False,False,True,True,20000,mois,,1000.0,,True
 scraper,https://selogercm.com/annonce/appartement-02ch-bonanjo-600-000-1795461653313,"Appartement 02ch, Bonanjo —600,000",location,appartement,Bonanjo,Douala,,2.0,2.0,,False,False,True,True,False,True,False,600000,mois,,8000.0,"Appartement 2 chambres, 02 salles de bain, disponible en Janvier à Bonanjo.
 4ème étage.
 Groupe électrogène 

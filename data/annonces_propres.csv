@@ -25,3 +25,4 @@ enquete_site,,,,chambre_moderne,ndopassi 3,,20.0,1.0,1.0,False,True,True,False,F
 enquete_site,,,,chambre_moderne,ndopassi 3,,20.0,2.0,2.0,False,True,True,False,False,False,False,True,25000,mois,3.0,3000.0,,False,inconnu,1250.0,1,True,36.144578313253014,False,True
 enquete_site,,,,chambre_moderne,inconnu,,,,,True,True,True,False,True,False,True,False,30000,mois,6.0,3000.0,,True,inconnu,,2,True,36.144578313253014,False,True
 enquete_site,,,,chambre_moderne,pk 17,,,3.0,,False,True,True,False,False,False,False,True,50000,mois,6.0,800.0,,True,inconnu,,1,True,9.63855421686747,True,True
+enquete_site,,,,chambre_simple,bonamoussadi,,,,,True,True,True,True,False,False,True,True,20000,mois,,1000.0,,True,inconnu,,3,True,12.048192771084338,True,True

@@ -38,3 +38,6 @@ site_web,chambre_moderne,,,,,,oui,oui,oui,non,oui,non,oui,non,non,30000,mois,6,3
 site_web,chambre_moderne,PK 17,,,3,,non,oui,oui,non,non,non,non,oui,non,50000,mois,6,800,10,,oui,PK 17,,oui,oui,oui,oui,,2026-11-30T20:01:10.769Z
 site_web,chambre_moderne,PK 17,,,3,,non,oui,oui,non,non,non,non,oui,non,50000,mois,6,800,10,,oui,PK 17,,oui,oui,oui,oui,,2026-11-30T20:01:11.593Z
 site_web,chambre_moderne,Ndopassi 3,,20,2,2,non,oui,oui,non,non,non,non,oui,non,25000,mois,3,3000,36,,non,Rue Ange Raphaël,,oui,oui,oui,oui,,2026-11-30T20:09:52.825Z
+site_web,chambre_simple,Bonamoussadi,,,,,oui,oui,oui,oui,non,non,oui,oui,non,20000,mois,,1000,12,,oui,PK 17,,oui,oui,non,non,,2026-12-01T05:03:49.032Z
+site_web,chambre_simple,Bonamoussadi,,,,,oui,oui,oui,oui,non,non,oui,oui,non,20000,mois,,1000,12,,oui,PK 17,,oui,oui,non,non,,2026-12-01T05:03:50.453Z
+site_web,chambre_simple,Bonamoussadi,,,,,oui,oui,oui,oui,non,non,oui,oui,non,20000,mois,,1000,12,,oui,PK 17,,oui,oui,oui,oui,,2026-12-01T05:04:35.911Z
