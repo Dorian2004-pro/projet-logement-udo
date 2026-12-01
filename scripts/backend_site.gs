@@ -16,7 +16,7 @@
 
 // Colonnes de la Sheet = schéma de la pipeline (fusionner.py)
 var COLONNES = [
-  "source","type_bien","quartier","ville","superficie_m2","nb_pieces","nb_sdb",
+  "source","type_bien","quartier","rue","ville","superficie_m2","nb_pieces","nb_sdb",
   "meuble","eau","electricite","internet","groupe_electrogene","climatisation",
   "parking","gardiennage","piscine","prix_fcfa","periode","caution_mois",
   "distance_u_m","temps_marche_min","description","etudiant_udo",

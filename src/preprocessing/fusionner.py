@@ -36,11 +36,11 @@ SOURCES = [
 
 # Colonnes du schéma final (union des champs utiles)
 SCHEMA = [
-    "source", "url", "titre", "transaction", "type_bien", "quartier", "ville",
+    "source", "url", "titre", "transaction", "type_bien", "quartier", "rue", "ville",
     "superficie_m2", "nb_pieces", "nb_sdb", "meuble", "eau", "electricite",
     "internet", "groupe_electrogene", "climatisation", "parking", "gardiennage",
     "prix_fcfa", "periode", "caution_mois", "distance_u_m", "description",
-    "etudiant_udo",
+    "etudiant_udo", "campus_udo",
 ]
 
 
@@ -91,12 +91,13 @@ def main():
 
     df = pd.concat(frames, ignore_index=True)
 
-    # Déduplication : même URL, ou même titre+quartier+prix (réponses en double)
+    # Déduplication : même URL, ou même titre+quartier+rue+prix (réponses en double)
     avant = len(df)
     df["_cle"] = (
         df["url"].fillna("") + "|" +
         df["type_bien"].fillna("").astype(str).str.lower() + "|" +
         df["quartier"].fillna("").astype(str).str.lower() + "|" +
+        df["rue"].fillna("").astype(str).str.lower() + "|" +
         df["prix_fcfa"].fillna(0).astype(str) + "|" +
         df["nb_pieces"].fillna(0).astype(str)
     )

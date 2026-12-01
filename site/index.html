@@ -50,14 +50,17 @@
       <option>Limicoff</option><option>PK 17</option>
       <option>Rue Ange Raphaël</option><option>Bonamoussadi</option>
       <option>Akwa Nord</option><option>Deïdo</option>
-      <option>Cité des Palmiers</option><option>Ndokoti</option>
-      <option>Ndogbong</option><option>Bali</option>
+      <option>Cité des Palmiers</option><option>Ndokoti</option><option>Ndogbong</option><option>Bali</option>
       <option value="__autre__">Autre (préciser)</option>
     </select>
     <div id="quartier_autre_box" style="display:none">
       <label>Précisez le quartier</label>
       <input type="text" id="quartier_autre" placeholder="Ex : Makepe, Bonanjo, Youpwe…">
     </div>
+
+    <label>Rue / adresse précise (optionnel)</label>
+    <input type="text" id="rue" placeholder="Ex : Rue des Princesses, Lotissement PK14, Cité UDO…">
+    <div class="hint">Cela aide à calculer la distance exacte au bon campus.</div>
 
     <label>Type de logement *</label>
     <select id="type_bien" required>
@@ -239,6 +242,7 @@ document.getElementById("f").addEventListener("submit", async e=>{
     moderne_percu:radio("moderne"), precision_qualite:val("precision_qualite"),
     distance_u_m:dist, campus_udo:val("campus"),
     etudiant_udo:radio("etudiant"), remarques:val("remarques"),
+    rue:val("rue"),  // Nouveau champ
     source:"site_web"
   };
   EQUIPEMENTS.forEach(k=>data[k]=document.getElementById("eq_"+k).checked);

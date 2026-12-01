@@ -95,6 +95,12 @@ def build():
                 "Akwa Nord", "Deido", "Cite des Palmiers", "Ndokoti",
                 "Ndogbong", "Bali", "Autre : ____________"])
 
+    pdf.ligne("Rue / adresse precise (optionnel) : _______________________________________________")
+    pdf.set_font("helvetica", "I", 8)
+    pdf.cell(0, 5, "Ex : Rue des Princesses, Lotissement PK14, Cite UDO...",
+             new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("helvetica", "", 10)
+
     pdf.question("Type de logement :")
     cases(pdf, ["Chambre simple", "Chambre moderne", "Studio simple",
                 "Studio moderne", "Autre : ____________"])

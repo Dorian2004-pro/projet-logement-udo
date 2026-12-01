@@ -1,0 +1,109 @@
+{
+  "correspondance": {
+    "limicoff": {
+      "default": "pk17",
+      "rues": {
+        "rue des princesses": "pk17",
+        "lotissement pk14": "pk17",
+        "cite udo": "pk17",
+        "cite universitaire": "pk17",
+        "pk14": "pk17"
+      }
+    },
+    "pk 17": {
+      "default": "pk17"
+    },
+    "pk17": {
+      "default": "pk17"
+    },
+    "rue ange raphael": {
+      "default": "ange_raphael"
+    },
+    "ange raphael": {
+      "default": "ange_raphael"
+    },
+    "ange-raphael": {
+      "default": "ange_raphael"
+    },
+    "ndogbong": {
+      "default": "ndogbong"
+    },
+    "bonamoussadi": {
+      "default": "pk17"
+    },
+    "akwa nord": {
+      "default": "pk17"
+    },
+    "akwa": {
+      "default": "pk17"
+    },
+    "deido": {
+      "default": "pk17"
+    },
+    "cite des palmiers": {
+      "default": "pk17"
+    },
+    "ndokoti": {
+      "default": "pk17"
+    },
+    "bali": {
+      "default": "ndogbong"
+    },
+    "bonapriso": {
+      "default": "pk17"
+    },
+    "bonanjo": {
+      "default": "pk17"
+    },
+    "makepe": {
+      "default": "pk17"
+    },
+    "kotto": {
+      "default": "pk17"
+    },
+    "logbessou": {
+      "default": "pk17"
+    },
+    "japoma": {
+      "default": "pk17"
+    },
+    "bassa": {
+      "default": "pk17"
+    },
+    "logpom": {
+      "default": "pk17"
+    },
+    "ndobo": {
+      "default": "pk17"
+    },
+    "bonassama": {
+      "default": "pk17"
+    },
+    "bonaberi": {
+      "default": "pk17"
+    },
+    "yassa": {
+      "default": "pk17"
+    },
+    "lend": {
+      "default": "pk17"
+    },
+    "lendi": {
+      "default": "pk17"
+    },
+    "basson": {
+      "default": "pk17"
+    },
+    "ndopassi": {
+      "default": "pk17"
+    },
+    "pk19": {
+      "default": "pk17"
+    }
+  },
+  "campus_positions": {
+    "pk17": {"lat": 4.0500, "lon": 9.7000},
+    "ndogbong": {"lat": 4.0300, "lon": 9.7200},
+    "ange_raphael": {"lat": 4.0600, "lon": 9.6800}
+  }
+}

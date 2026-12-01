@@ -5,6 +5,7 @@ Entrée  : data/annonces_brutes.csv  (produit par src/scraper/selogercm.py)
 Sortie  : data/annonces_propres.csv
 """
 
+import json
 import re
 import sys
 import unicodedata
@@ -15,6 +16,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.scraper.selogercm import QUARTIER_DISTANCE
+
+# Charger la table de correspondance quartier+rue -> campus
+CORRESPONDANCE_FILE = ROOT / "src" / "data" / "quartiers_rues_campus.json"
+with open(CORRESPONDANCE_FILE, "r", encoding="utf-8") as f:
+    CORRESPONDANCE = json.load(f)["correspondance"]
 
 DATA_DIR = ROOT / "data"
 # Priorité au fichier fusionné (toutes sources du groupe), sinon au brut scraper
@@ -99,6 +105,28 @@ def distance_depuis_quartier(q) -> float | None:
     return QUARTIER_DISTANCE.get(normaliser_quartier(q))
 
 
+def determiner_campus(quartier: str, rue: str = "") -> str:
+    """
+    Détermine le campus le plus proche selon le quartier et la rue.
+
+    Si la rue est fournie et existe dans la table de correspondance,
+    on utilise le campus associé. Sinon, on utilise le campus par défaut du quartier.
+    """
+    q_norm = normaliser_quartier(quartier)
+    if not q_norm:
+        return "pk17"  # Par défaut
+
+    # Chercher dans la table de correspondance
+    if q_norm in CORRESPONDANCE:
+        if rue:
+            r_norm = normaliser_quartier(rue)
+            if "rues" in CORRESPONDANCE[q_norm] and r_norm in CORRESPONDANCE[q_norm]["rues"]:
+                return CORRESPONDANCE[q_norm]["rues"][r_norm]
+        return CORRESPONDANCE[q_norm].get("default", "pk17")
+
+    return "pk17"  # Par défaut si quartier inconnu
+
+
 def nettoyer(df: pd.DataFrame) -> pd.DataFrame:
     """Nettoyage : doublons, manquants, formats."""
     # Déduplication par URL pour les données scrapées (les NaN = enquêtes
@@ -113,6 +141,22 @@ def nettoyer(df: pd.DataFrame) -> pd.DataFrame:
     if "quartier" in df.columns:
         df["quartier"] = df["quartier"].map(normaliser_quartier)
         df["quartier"] = df["quartier"].replace("", pd.NA).fillna("inconnu")
+
+    # Normaliser la rue si présente
+    if "rue" in df.columns:
+        df["rue"] = df["rue"].map(normaliser_quartier).fillna("")
+
+    # Déterminer le campus le plus proche selon quartier + rue
+    df["campus_plus_proche"] = df.apply(
+        lambda row: determiner_campus(row["quartier"], row.get("rue", "")),
+        axis=1
+    )
+
+    # Si campus_udo n'est pas fourni ou est vide, utiliser campus_plus_proche
+    if "campus_udo" in df.columns:
+        df["campus_udo"] = df["campus_udo"].fillna(df["campus_plus_proche"])
+    else:
+        df["campus_udo"] = df["campus_plus_proche"]
 
     # Remplir distance_u_m manquante via la table quartier -> campus
     if "distance_u_m" in df.columns:
