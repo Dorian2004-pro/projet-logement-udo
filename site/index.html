@@ -214,6 +214,14 @@ document.getElementById("f").addEventListener("submit", async e=>{
   if(WEB_APP_URL==="__APPS_SCRIPT_URL__"){
     msg("⚠️ Configurez d'abord WEB_APP_URL dans le code (voir README).","ko");return;
   }
+
+  // Désactiver le bouton pour éviter les clics multiples
+  const btn = e.target.querySelector("button[type='submit']");
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ Envoi en cours...";
+  btn.style.opacity = "0.7";
+
   const quartier = document.getElementById("quartier").value==="__autre__"
     ? val("quartier_autre") : val("quartier");
   const type = document.getElementById("type_bien").value==="__autre__"
@@ -239,10 +247,23 @@ document.getElementById("f").addEventListener("submit", async e=>{
     const r = await fetch(WEB_APP_URL,{method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify(data)});
-    if(r.ok){ msg("✅ Merci ! Votre réponse a été enregistrée.","ok");
-              document.getElementById("f").reset(); }
-    else msg("❌ Erreur serveur ("+r.status+"). Réessayez.","ko");
-  }catch(err){ msg("❌ Impossible de joindre le serveur. Vérifiez votre connexion.","ko"); }
+    if(r.ok){
+      msg("✅ Merci ! Votre réponse a été enregistrée.","ok");
+      document.getElementById("f").reset();
+    } else {
+      msg("❌ Erreur serveur ("+r.status+"). Réessayez.","ko");
+      // Réactiver le bouton en cas d'erreur
+      btn.disabled = false;
+      btn.textContent = originalText;
+      btn.style.opacity = "1";
+    }
+  }catch(err){
+    msg("❌ Impossible de joindre le serveur. Vérifiez votre connexion.","ko");
+    // Réactiver le bouton en cas d'erreur
+    btn.disabled = false;
+    btn.textContent = originalText;
+    btn.style.opacity = "1";
+  }
 });
 
 function msg(t,c){const m=document.getElementById("msg");m.textContent=t;m.className=c;m.style.display="block";}

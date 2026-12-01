@@ -31,6 +31,41 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     var sheet = getOrCreateSheet_();
+
+    // Vérifier si cette réponse est un doublon (mêmes champs clés dans la dernière minute)
+    var dernieresLignes = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, Math.min(sheet.getLastRow() - 1, 10), COLONNES.length).getValues() : [];
+    var quartier = String(data.quartier || "").toLowerCase().trim();
+    var typeBien = String(data.type_bien || "").toLowerCase().trim();
+    var prix = String(data.prix_fcfa || "");
+    var maintenant = new Date().getTime();
+
+    for (var i = 0; i < dernieresLignes.length; i++) {
+      var ligne = dernieresLignes[i];
+      var idxQuartier = COLONNES.indexOf("quartier");
+      var idxType = COLONNES.indexOf("type_bien");
+      var idxPrix = COLONNES.indexOf("prix_fcfa");
+      var idxHorodatage = COLONNES.indexOf("horodatage");
+
+      if (idxQuartier >= 0 && idxType >= 0 && idxPrix >= 0 && idxHorodatage >= 0) {
+        var lQuartier = String(ligne[idxQuartier] || "").toLowerCase().trim();
+        var lType = String(ligne[idxType] || "").toLowerCase().trim();
+        var lPrix = String(ligne[idxPrix] || "");
+        var lHorodatage = ligne[idxHorodatage];
+
+        if (lQuartier === quartier && lType === typeBien && lPrix === prix) {
+          // Mêmes champs clés → vérifier si c'est dans la dernière minute
+          if (lHorodatage) {
+            var diff = maintenant - new Date(lHorodatage).getTime();
+            if (diff < 60000) {  // Moins de 60 secondes = doublon probable
+              return ContentService
+                .createTextOutput(JSON.stringify({ ok: true, doublon: true, message: "Réponse déjà enregistrée (doublon détecté)" }))
+                .setMimeType(ContentService.MimeType.JSON);
+            }
+          }
+        }
+      }
+    }
+
     var ligne = COLONNES.map(function(col) {
       if (col === "horodatage") return new Date().toISOString();
       if (col === "temps_marche_min" && data.distance_u_m) {
